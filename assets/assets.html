@@ -1,0 +1,486 @@
+<style>
+:root {
+  --mod-blue: #244f9e;
+  --mod-blue-dark: #1b3f84;
+  --mod-blue-soft: #d8e4fb;
+  --mod-blue-border: #b9ccef;
+  --mod-text: #1f2f46;
+  --mod-text-soft: #5f718a;
+  --mod-muted: #7f90a8;
+  --mod-bg: #f5f7fb;
+  --mod-surface: #ffffff;
+  --mod-line: #dbe3f0;
+  --mod-shadow: 0 10px 30px rgba(24, 52, 107, 0.08);
+  --mod-shadow-soft: 0 4px 14px rgba(20, 40, 90, 0.06);
+}
+
+#modlist-wrapper,
+#modlist-wrapper * {
+  box-sizing: border-box;
+}
+
+#modlist-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  background: var(--mod-bg);
+  color: var(--mod-text);
+  font-family: Arial, sans-serif;
+}
+
+.modlist-page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.modlist-page-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--mod-blue);
+}
+
+.modlist-page-count {
+  font-size: 18px;
+  font-weight: 600;
+  color: #8ea1bf;
+}
+
+.modlist-search-row {
+  margin-bottom: 16px;
+}
+
+#modSearch {
+  width: 100%;
+  max-width: 420px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--mod-blue-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mod-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.modlist-filters-row--controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.modlist-filters-row--controls select {
+  min-width: 160px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--mod-blue-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mod-text);
+}
+
+.modlist-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mod-blue);
+  background: var(--mod-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modlist-btn--secondary {
+  background: #fff;
+  color: var(--mod-blue);
+}
+
+#cardView.modlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: start;
+}
+
+.mod-card {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--mod-line);
+  border-radius: 18px;
+  background: var(--mod-surface);
+  box-shadow: var(--mod-shadow-soft);
+}
+
+.mod-card-media-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mod-card-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #587199;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mod-card-media {
+  width: 190px;
+  height: 190px;
+  padding: 16px;
+  border: 1px solid var(--mod-blue-border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mod-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mod-card-media img.is-loaded {
+  opacity: 1;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #8a9ab2;
+  font-size: 13px;
+  width: 100%;
+  height: 100%;
+}
+
+.mod-card-title {
+  margin: 0 0 14px;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--mod-blue);
+}
+
+.mod-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mod-card-title a:hover {
+  text-decoration: underline;
+}
+
+.mod-card-meta {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 16px;
+}
+
+.mod-card-meta-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mod-card-meta-label {
+  font-weight: 700;
+  color: var(--mod-blue-dark);
+}
+
+.mod-card-meta-value {
+  color: var(--mod-text);
+}
+
+.mod-card-description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mod-text-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  #cardView.modlist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  #modlist-wrapper {
+    padding: 16px 14px 28px;
+  }
+
+  .modlist-filters-row--controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mod-card {
+    grid-template-columns: 1fr;
+  }
+
+  .mod-card-media {
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+  }
+
+  .mod-card-meta-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+</style>
+
+
+<div id="modlist-wrapper">
+  <div class="modlist-page-header">
+    <h1 class="modlist-page-title">Oligo Synthesis</h1>
+    <span class="modlist-page-count" id="modCount">(0)</span>
+  </div>
+
+  <div class="modlist-search-row">
+    <input type="text" id="modSearch" placeholder="Search modifications...">
+  </div>
+
+  <div class="modlist-filters-row--controls">
+    <select id="filter5Mod">
+      <option value="">5′ Mod (All)</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+
+    <select id="filterInternalMod">
+      <option value="">Internal Mod (All)</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+
+    <select id="filter3Mod">
+      <option value="">3′ Mod (All)</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+
+    <button id="applyFiltersBtn" class="modlist-btn" type="button">Filter</button>
+    <button id="resetFiltersBtn" class="modlist-btn modlist-btn--secondary" type="button">Reset</button>
+  </div>
+
+  <div class="modlist-cardview-wrap">
+    <div id="cardView" class="modlist-grid"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const cardView = document.getElementById("cardView");
+  const modCount = document.getElementById("modCount");
+  const modSearch = document.getElementById("modSearch");
+  const filter5Mod = document.getElementById("filter5Mod");
+  const filterInternalMod = document.getElementById("filterInternalMod");
+  const filter3Mod = document.getElementById("filter3Mod");
+  const applyFiltersBtn = document.getElementById("applyFiltersBtn");
+  const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+  if (!cardView || !window.modlistData || !window.modlistData.jsonUrl) {
+    return;
+  }
+
+  let allMods = [];
+  let filteredMods = [];
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function buildMetaRow(label, value) {
+    return `
+      <div class="mod-card-meta-row">
+        <div class="mod-card-meta-label">${label}</div>
+        <div class="mod-card-meta-value">${value || ""}</div>
+      </div>
+    `;
+  }
+
+  function buildCard(mod) {
+  const imageUrl = getImageFromUrl(mod.url);
+
+const imageHtml = imageUrl
+  ? `<img src="${imageUrl}" alt="${escapeHtml(mod.code)}" loading="lazy"
+        onerror="this.parentNode.innerHTML='No image';">`
+  : `<div class="placeholder">No image available</div>`;
+
+    const titleHtml = mod.url
+      ? `<a href="${mod.url}">${escapeHtml(mod.code)}</a>`
+      : escapeHtml(mod.code);
+
+    return `
+      <article class="mod-card" data-code="${escapeHtml(mod.code)}">
+        <div class="mod-card-media-wrap">
+          <label class="mod-card-compare">
+            <input type="checkbox" class="mod-compare-checkbox" value="${escapeHtml(mod.code)}">
+            <span>Compare</span>
+          </label>
+
+          <div class="mod-card-media">
+            ${imageHtml}
+          </div>
+        </div>
+
+        <div class="mod-card-body">
+          <h3 class="mod-card-title">${titleHtml}</h3>
+
+          <div class="mod-card-meta">
+            ${buildMetaRow("Formula Weight", mod.formulaWeight || "")}
+            ${buildMetaRow("Extinction Coefficient", mod.extinctionCoefficient || "")}
+            ${buildMetaRow("5′ Mod", mod.mod5 || "")}
+            ${buildMetaRow("Internal Mod", mod.internalMod || "")}
+            ${buildMetaRow("3′ Mod", mod.mod3 || "")}
+          </div>
+
+          <div class="mod-card-description">${mod.description || ""}</div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCards(mods) {
+    cardView.innerHTML = mods.map(buildCard).join("");
+
+    const images = cardView.querySelectorAll(".mod-card-media img");
+    images.forEach(function (img) {
+      if (img.complete) {
+        img.classList.add("is-loaded");
+      } else {
+        img.addEventListener("load", function () {
+          img.classList.add("is-loaded");
+        });
+
+        img.addEventListener("error", function () {
+          const media = img.closest(".mod-card-media");
+          if (media) {
+            media.innerHTML = `<div class="placeholder">Image unavailable</div>`;
+          }
+        });
+      }
+    });
+
+    if (modCount) {
+      modCount.textContent = `(${mods.length})`;
+    }
+  }
+
+  function normalize(value) {
+    return String(value ?? "").trim().toLowerCase();
+  }
+
+  function applyFilters() {
+    const searchValue = normalize(modSearch ? modSearch.value : "");
+    const mod5Value = filter5Mod ? filter5Mod.value : "";
+    const internalValue = filterInternalMod ? filterInternalMod.value : "";
+    const mod3Value = filter3Mod ? filter3Mod.value : "";
+
+    filteredMods = allMods.filter(function (mod) {
+      const matchesSearch =
+        !searchValue ||
+        normalize(mod.code).includes(searchValue) ||
+        normalize(mod.description).includes(searchValue);
+
+      const matches5Mod = !mod5Value || mod.mod5 === mod5Value;
+      const matchesInternal = !internalValue || mod.internalMod === internalValue;
+      const matches3Mod = !mod3Value || mod.mod3 === mod3Value;
+
+      return matchesSearch && matches5Mod && matchesInternal && matches3Mod;
+    });
+
+    renderCards(filteredMods);
+  }
+function getImageFromUrl(url) {
+  if (!url) return "";
+
+  try {
+    const parts = url.split("/").filter(Boolean);
+    let slug = parts[parts.length - 1];
+
+    slug = slug.toLowerCase(); // 🔥 important fix
+
+    return `https://synoligo.com/wp-content/uploads/mods/${slug}.png`;
+
+  } catch {
+    return "";
+  }
+}
+  function resetFilters() {
+    if (modSearch) modSearch.value = "";
+    if (filter5Mod) filter5Mod.value = "";
+    if (filterInternalMod) filterInternalMod.value = "";
+    if (filter3Mod) filter3Mod.value = "";
+
+    filteredMods = [...allMods];
+    renderCards(filteredMods);
+  }
+
+  fetch(window.modlistData.jsonUrl, { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error("Failed to load mod data");
+      }
+      return response.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data)) {
+        throw new Error("Invalid JSON format");
+      }
+
+      allMods = data;
+      filteredMods = [...allMods];
+      renderCards(filteredMods);
+    })
+    .catch(function (error) {
+      console.error(error);
+      cardView.innerHTML = `<p class="placeholder">Unable to load modifications.</p>`;
+    });
+
+  if (applyFiltersBtn) {
+    applyFiltersBtn.addEventListener("click", applyFilters);
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", resetFilters);
+  }
+
+  if (modSearch) {
+    modSearch.addEventListener("input", applyFilters);
+  }
+});
+</script>
